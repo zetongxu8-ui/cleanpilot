@@ -1,0 +1,45 @@
+# Build output
+bin/
+obj/
+publish/
+artifacts/
+
+# IDE and user-local files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local CleanPilot data and secrets
+admin-account.json
+admin-account.reset
+ai-settings.json
+ai-settings.backup-*.json
+cleanup-rules.json
+cleanup-rules.schema
+cleanup-360-augment.json
+.env
+.env.*
+appsettings.*.local.json
+secrets.json
+
+# Certificates, signing keys and release binaries
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+*.exe
+*.msi
+*.zip
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.cache
+Thumbs.db
+Desktop.ini
