@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         Title="CleanPilot" Width="1280" Height="820" MinWidth="1080" MinHeight="700"
-        WindowStartupLocation="CenterScreen" WindowStyle="None" Background="#070A18"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" Background="#060B12"
         Foreground="#EEF2FF" FontFamily="Microsoft YaHei UI" Icon="{StaticResource AppIcon}"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
     <shell:WindowChrome.WindowChrome>
@@ -11,48 +11,64 @@
     </shell:WindowChrome.WindowChrome>
 
     <Window.Resources>
-        <SolidColorBrush x:Key="Ink" Color="#070A18"/>
-        <SolidColorBrush x:Key="Panel" Color="#10172B"/>
-        <SolidColorBrush x:Key="PanelRaised" Color="#151F38"/>
-        <SolidColorBrush x:Key="PanelSoft" Color="#0B1022"/>
-        <SolidColorBrush x:Key="Line" Color="#2B3658"/>
-        <SolidColorBrush x:Key="LineSoft" Color="#1B2743"/>
-        <SolidColorBrush x:Key="Muted" Color="#8E9AB8"/>
-        <SolidColorBrush x:Key="Accent" Color="#8FA8E8"/>
-        <SolidColorBrush x:Key="Mint" Color="#79B7CC"/>
-        <SolidColorBrush x:Key="Amber" Color="#C7A370"/>
+        <SolidColorBrush x:Key="Ink" Color="#060B12"/>
+        <SolidColorBrush x:Key="Panel" Color="#0E1723"/>
+        <SolidColorBrush x:Key="PanelRaised" Color="#132030"/>
+        <SolidColorBrush x:Key="PanelSoft" Color="#09121D"/>
+        <SolidColorBrush x:Key="Line" Color="#26384D"/>
+        <SolidColorBrush x:Key="LineSoft" Color="#1C2B3D"/>
+        <SolidColorBrush x:Key="Muted" Color="#8F9FB2"/>
+        <SolidColorBrush x:Key="Accent" Color="#78AEEF"/>
+        <SolidColorBrush x:Key="AccentSoft" Color="#172B42"/>
+        <SolidColorBrush x:Key="Mint" Color="#70B0C1"/>
+        <SolidColorBrush x:Key="Amber" Color="#C29A68"/>
+        <SolidColorBrush x:Key="Danger" Color="#C78186"/>
 
-        <DropShadowEffect x:Key="CardShadow" Color="#000000" BlurRadius="28" ShadowDepth="8" Opacity="0.28"/>
+        <DropShadowEffect x:Key="CardShadow" Color="#02050A" BlurRadius="30" ShadowDepth="10" Opacity="0.36"/>
+
+        <Style x:Key="KeyboardFocus" TargetType="Control">
+            <Setter Property="FocusVisualStyle">
+                <Setter.Value>
+                    <Style TargetType="Control">
+                        <Setter Property="Template">
+                            <Setter.Value><ControlTemplate><Border BorderBrush="{StaticResource Accent}" BorderThickness="1" CornerRadius="9" Margin="2"/></ControlTemplate></Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
         <Style x:Key="Card" TargetType="Border">
             <Setter Property="Background" Value="{StaticResource Panel}"/>
             <Setter Property="BorderBrush" Value="{StaticResource LineSoft}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="CornerRadius" Value="14"/>
         </Style>
 
         <Style TargetType="Button">
-            <Setter Property="Height" Value="44"/>
-            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Padding" Value="16,0"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Background" Value="#17213B"/>
-            <Setter Property="Foreground" Value="#E8EDFA"/>
-            <Setter Property="BorderBrush" Value="#344468"/>
+            <Setter Property="Background" Value="#142235"/>
+            <Setter Property="Foreground" Value="#E7EEF7"/>
+            <Setter Property="BorderBrush" Value="#2E445D"/>
             <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border x:Name="Surface" Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="12" RenderTransformOrigin="0.5,0.5">
+                                CornerRadius="9" RenderTransformOrigin="0.5,0.5">
                             <Border.RenderTransform><ScaleTransform/></Border.RenderTransform>
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Surface" Property="Background" Value="#202D50"/>
-                                <Setter TargetName="Surface" Property="BorderBrush" Value="#52658F"/>
+                                <Setter TargetName="Surface" Property="Background" Value="#1A3048"/>
+                                <Setter TargetName="Surface" Property="BorderBrush" Value="#4A6D94"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Surface" Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="0.985" ScaleY="0.985"/></Setter.Value></Setter>
@@ -65,18 +81,18 @@
         </Style>
 
         <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="Height" Value="50"/>
+            <Setter Property="Height" Value="48"/>
             <Setter Property="Background" Value="{StaticResource Accent}"/>
-            <Setter Property="Foreground" Value="#0B1022"/>
-            <Setter Property="BorderBrush" Value="#AFC0EE"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#07111C"/>
+            <Setter Property="BorderBrush" Value="#A5C9F4"/>
+            <Setter Property="FontSize" Value="13"/>
         </Style>
 
         <Style x:Key="RailButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-            <Setter Property="Height" Value="42"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="Padding" Value="14,0"/><Setter Property="Margin" Value="0,3"/>
+            <Setter Property="Height" Value="44"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="15,0"/><Setter Property="Margin" Value="0,3"/>
             <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#99A5C2"/><Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Foreground" Value="#93A2B4"/><Setter Property="FontWeight" Value="Normal"/>
         </Style>
 
         <Style x:Key="ChromeButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
@@ -88,11 +104,12 @@
 
         <Style TargetType="TextBox">
             <Setter Property="Height" Value="42"/><Setter Property="Padding" Value="13,7"/><Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Background" Value="#0A1023"/><Setter Property="Foreground" Value="#EEF2FF"/>
-            <Setter Property="BorderBrush" Value="#344468"/><Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="#09131F"/><Setter Property="Foreground" Value="#EEF4FB"/>
+            <Setter Property="BorderBrush" Value="#2A4057"/><Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CaretBrush" Value="{StaticResource Accent}"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
-                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
                     <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
                 </Border>
             </ControlTemplate></Setter.Value></Setter>
@@ -100,12 +117,13 @@
 
         <Style TargetType="PasswordBox">
             <Setter Property="Height" Value="42"/><Setter Property="Padding" Value="13,9"/>
-            <Setter Property="Background" Value="#0A1023"/><Setter Property="Foreground" Value="#EEF2FF"/>
-            <Setter Property="BorderBrush" Value="#344468"/><Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="#09131F"/><Setter Property="Foreground" Value="#EEF4FB"/>
+            <Setter Property="BorderBrush" Value="#2A4057"/><Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CaretBrush" Value="#D9E4FF"/><Setter Property="SelectionBrush" Value="#516A9D"/>
             <Setter Property="PasswordChar" Value="●"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardFocus}"/>
             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="PasswordBox">
-                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10">
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
                     <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"/>
                 </Border>
             </ControlTemplate></Setter.Value></Setter>
@@ -113,9 +131,19 @@
 
         <Style TargetType="CheckBox"><Setter Property="Foreground" Value="#CBD3E8"/><Setter Property="Margin" Value="0,5"/></Style>
         <Style TargetType="RadioButton"><Setter Property="Foreground" Value="#CBD3E8"/><Setter Property="Margin" Value="0,5"/><Setter Property="FontSize" Value="10"/></Style>
-        <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#131D35"/><Setter Property="Foreground" Value="#8D99B7"/><Setter Property="BorderBrush" Value="#24304F"/><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="Height" Value="40"/><Setter Property="Padding" Value="14,0"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
-        <Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="14,9"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#F5F7FF"/></Trigger></Style.Triggers></Style>
-        <Style TargetType="DataGridRow"><Setter Property="MinHeight" Value="42"/><Setter Property="Background" Value="#0B1022"/><Setter Property="Foreground" Value="#D8DFF0"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#151F38"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#1C294B"/><Setter Property="Foreground" Value="#F5F7FF"/></Trigger></Style.Triggers></Style>
+        <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#111D2A"/><Setter Property="Foreground" Value="#8596A9"/><Setter Property="BorderBrush" Value="#223246"/><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="Height" Value="42"/><Setter Property="Padding" Value="14,0"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="10"/></Style>
+        <Style TargetType="DataGridCell"><Setter Property="BorderThickness" Value="0"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="14,10"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#F5F8FC"/></Trigger></Style.Triggers></Style>
+        <Style TargetType="DataGridRow"><Setter Property="MinHeight" Value="46"/><Setter Property="Background" Value="#0A131E"/><Setter Property="Foreground" Value="#D5DEE8"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#111E2C"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#172A3F"/><Setter Property="Foreground" Value="#F5F8FC"/></Trigger></Style.Triggers></Style>
+
+        <Style x:Key="TrustBadge" TargetType="Border">
+            <Setter Property="Background" Value="#0E1A28"/><Setter Property="BorderBrush" Value="#2B425A"/>
+            <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="Padding" Value="13,8"/><Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style x:Key="Kicker" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Bahnschrift SemiCondensed"/><Setter Property="FontSize" Value="9"/>
+            <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+        </Style>
     </Window.Resources>
 
     <Border BorderBrush="#283552" BorderThickness="1" Background="{StaticResource Ink}">
@@ -135,12 +163,13 @@
                 <Ellipse Width="1" Height="1" Fill="#91A5D8" Canvas.Left="978" Canvas.Top="748"/><Ellipse Width="2" Height="2" Fill="#B9C5E6" Canvas.Left="1160" Canvas.Top="688"/>
             </Canvas>
 
-            <Border Grid.Row="0" Background="#0A1024" BorderBrush="#1D2947" BorderThickness="0,0,0,1">
+            <Border Grid.Row="0" Background="#070E17" BorderBrush="#1C2B3D" BorderThickness="0,0,0,1">
                 <Grid>
                     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                     <StackPanel Orientation="Horizontal" Margin="14,0" VerticalAlignment="Center">
                         <Image Source="{StaticResource AppIcon}" Width="24" Height="24" Margin="0,0,9,0" RenderOptions.BitmapScalingMode="HighQuality"/>
-                        <TextBlock Text="CleanPilot" Foreground="#C3CBE0" FontFamily="Bahnschrift SemiBold" FontSize="12" VerticalAlignment="Center"/>
+                        <TextBlock Text="CleanPilot" Foreground="#D6E0EA" FontFamily="Bahnschrift SemiBold" FontSize="12" VerticalAlignment="Center"/>
+                        <Border Background="#102333" BorderBrush="#29475E" BorderThickness="1" CornerRadius="6" Padding="7,2" Margin="10,0,0,0"><TextBlock Text="LOCAL" Foreground="{StaticResource Mint}" FontFamily="Bahnschrift SemiBold" FontSize="8"/></Border>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                         <Button Content="—" Style="{StaticResource ChromeButton}" Click="Minimize_Click"/>
@@ -151,136 +180,124 @@
             </Border>
 
             <Grid Grid.Row="1">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="214"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="198"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0" Background="#0A1024" BorderBrush="#1C2948" BorderThickness="0,0,1,0">
-                    <Grid Margin="20,24,18,20">
+                <Border Grid.Column="0" Background="#080F18" BorderBrush="#1C2B3D" BorderThickness="0,0,1,0">
+                    <Grid Margin="16,22,16,18">
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                         <StackPanel>
-                            <Image Source="{StaticResource AppIcon}" Width="54" Height="54" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality"/>
-                            <TextBlock Text="CLEANPILOT" FontFamily="Bahnschrift SemiCondensed" FontSize="19" FontWeight="Bold" Margin="0,15,0,0"/>
-                            <TextBlock Text="难缠残留，也该有个句号。" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,0"/>
+                            <Border Width="46" Height="46" HorizontalAlignment="Left" Background="#0E1A28" BorderBrush="#2D4965" BorderThickness="1" CornerRadius="13">
+                                <Image Source="{StaticResource AppIcon}" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            </Border>
+                            <TextBlock Text="CLEANPILOT" FontFamily="Bahnschrift SemiCondensed" FontSize="18" FontWeight="Bold" Margin="0,13,0,0"/>
+                            <TextBlock Text="LOCAL CONTROL DESK" Foreground="#66798D" FontFamily="Bahnschrift" FontSize="8" Margin="0,2,0,0"/>
                         </StackPanel>
-                        <StackPanel Grid.Row="1" Margin="0,32,0,0">
-                            <Button Style="{StaticResource RailButton}" Background="#1B2745" BorderBrush="#384A78" Foreground="{StaticResource Accent}" Content="●   健康总览"/>
-                            <Button Style="{StaticResource RailButton}" Content="○   清理名单" Click="OpenRules_Click"/>
-                            <Button Style="{StaticResource RailButton}" Content="◇   下载防护"/>
-                            <Button Style="{StaticResource RailButton}" Content="□   活动日志"/>
+                        <StackPanel Grid.Row="1" Margin="0,28,0,0">
+                            <TextBlock Text="工作区" Foreground="#64768A" FontSize="9" Margin="13,0,0,7"/>
+                            <Button Style="{StaticResource RailButton}" Background="#14273B" BorderBrush="#365674" Foreground="#D7E9FC" Content="◉   健康总览"/>
+                            <Button Style="{StaticResource RailButton}" Content="▤   清理名单" Click="OpenRules_Click"/>
+                            <Button Style="{StaticResource RailButton}" Content="↓   下载防护" Click="Protect_Click"/>
+                            <Button Style="{StaticResource RailButton}" Content="✦   AI 助手" Click="OpenAiChat_Click"/>
+                            <Button Style="{StaticResource RailButton}" Content="≡   活动日志" Click="ActivityLog_Click"/>
                         </StackPanel>
                         <StackPanel Grid.Row="3">
-                            <Border BorderBrush="#40588F" BorderThickness="1" CornerRadius="16" Padding="15,14" Margin="0,0,0,12">
-                                <Border.Background>
-                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                        <GradientStop Color="#17274A" Offset="0"/>
-                                        <GradientStop Color="#0D1830" Offset="1"/>
-                                    </LinearGradientBrush>
-                                </Border.Background>
+                            <Border Background="#0C1723" BorderBrush="#223A50" BorderThickness="1" CornerRadius="12" Padding="13" Margin="0,0,0,10">
                                 <StackPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                        <Ellipse Width="7" Height="7" Fill="{StaticResource Accent}" Margin="0,0,8,0"/>
-                                        <TextBlock Text="CLEANPILOT PROMISE" Foreground="#8190B8" FontFamily="Bahnschrift SemiBold" FontSize="9"/>
-                                    </StackPanel>
-                                    <TextBlock Text="永久免费" Foreground="{StaticResource Accent}" FontSize="18" FontWeight="Bold"/>
-                                    <TextBlock Text="本地处理" Foreground="{StaticResource Mint}" FontSize="18" FontWeight="Bold" Margin="0,3,0,0"/>
-                                    <TextBlock Text="由你做主" Foreground="#F2F5FF" FontSize="18" FontWeight="Bold" Margin="0,3,0,0"/>
-                                    <Border Height="1" Background="#2B3B62" Margin="0,12,0,9"/>
-                                    <TextBlock Text="不捆绑 · 数据默认不离开电脑" Foreground="#939FBE" FontSize="9" TextWrapping="Wrap"/>
+                                    <StackPanel Orientation="Horizontal"><Ellipse Width="7" Height="7" Fill="{StaticResource Mint}" Margin="0,0,8,0"/><TextBlock Text="LOCAL ONLY" Foreground="{StaticResource Mint}" FontFamily="Bahnschrift SemiBold" FontSize="9"/></StackPanel>
+                                    <TextBlock Text="核心检测无需 AI" Foreground="#D8E3EE" FontSize="11" FontWeight="SemiBold" Margin="0,9,0,0"/>
+                                    <TextBlock Text="不捆绑，不上传扫描路径。" Foreground="{StaticResource Muted}" FontSize="9" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
-                            <Button Content="AI 接入管理  →" HorizontalContentAlignment="Left" Click="OpenAdmin_Click"/>
-                            <TextBlock Text="CLEANPILOT  1.3 · FREE WINDOWS" FontFamily="Bahnschrift" FontSize="9" Foreground="#677392" Margin="2,14,0,0"/>
+                            <Button Content="AI 接入管理  →" Height="38" HorizontalContentAlignment="Left" Click="OpenAdmin_Click"/>
+                        <TextBlock Text="1.4  ·  FREE WINDOWS" FontFamily="Bahnschrift" FontSize="8" Foreground="#5D7083" Margin="3,12,0,0"/>
                         </StackPanel>
                     </Grid>
                 </Border>
 
-                <Grid Grid.Column="1" Margin="28,22,28,24">
-                    <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition Height="188"/><RowDefinition Height="*"/><RowDefinition Height="104"/></Grid.RowDefinitions>
+                <Grid Grid.Column="1" Margin="22,16,22,18">
+                    <Grid.RowDefinitions><RowDefinition Height="66"/><RowDefinition Height="176"/><RowDefinition Height="*"/><RowDefinition x:Name="LogRow" Height="58"/></Grid.RowDefinitions>
 
                     <Grid Grid.Row="0">
-                        <StackPanel><TextBlock Text="电脑健康总览" FontSize="23" FontWeight="SemiBold"/><TextBlock Text="先理解，再决定；所有更改都会明确征求你的同意。" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,4,0,0"/></StackPanel>
-                        <Border HorizontalAlignment="Right" VerticalAlignment="Top" Background="#101A31" BorderBrush="#384A78" BorderThickness="1" CornerRadius="13" Padding="5">
-                            <StackPanel Orientation="Horizontal">
-                                <Border Background="{StaticResource Accent}" CornerRadius="9" Padding="13,7">
-                                    <TextBlock Text="永久免费" Foreground="#0B1022" FontSize="12" FontWeight="Bold"/>
-                                </Border>
-                                <Border Background="#182846" CornerRadius="9" Padding="13,7" Margin="5,0,0,0">
-                                    <TextBlock Text="本地处理" Foreground="{StaticResource Mint}" FontSize="12" FontWeight="Bold"/>
-                                </Border>
-                                <Border Background="#17213B" CornerRadius="9" Padding="13,7" Margin="5,0,0,0">
-                                    <TextBlock Text="自主控制" Foreground="#E8EDFA" FontSize="12" FontWeight="Bold"/>
-                                </Border>
-                            </StackPanel>
-                        </Border>
+                        <StackPanel VerticalAlignment="Center"><TextBlock Text="SECURITY / LOCAL CONTROL" Style="{StaticResource Kicker}"/><TextBlock Text="电脑健康总览" FontSize="22" FontWeight="SemiBold" Margin="0,4,0,0"/></StackPanel>
+                        <StackPanel HorizontalAlignment="Right" VerticalAlignment="Center" Orientation="Horizontal">
+                            <Border Style="{StaticResource TrustBadge}"><StackPanel Orientation="Horizontal"><TextBlock Text="◇" Foreground="{StaticResource Accent}" Margin="0,0,7,0"/><TextBlock Text="永久免费" Foreground="#DDEBFA" FontSize="11" FontWeight="SemiBold"/></StackPanel></Border>
+                            <Border Style="{StaticResource TrustBadge}"><StackPanel Orientation="Horizontal"><TextBlock Text="▣" Foreground="{StaticResource Mint}" Margin="0,0,7,0"/><TextBlock Text="本地处理" Foreground="#DDEBFA" FontSize="11" FontWeight="SemiBold"/></StackPanel></Border>
+                            <Border Style="{StaticResource TrustBadge}" Margin="0"><StackPanel Orientation="Horizontal"><TextBlock Text="⌁" Foreground="#AABCD0" Margin="0,0,7,0"/><TextBlock Text="自主控制" Foreground="#DDEBFA" FontSize="11" FontWeight="SemiBold"/></StackPanel></Border>
+                        </StackPanel>
                     </Grid>
 
-                    <Grid Grid.Row="1" Margin="0,0,0,16">
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.65*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                        <Border Style="{StaticResource Card}" Background="#121C34" BorderBrush="#34486E" Padding="22" Effect="{StaticResource CardShadow}">
-                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="118"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                                <Grid Width="94" Height="94" HorizontalAlignment="Left">
-                                    <Ellipse Stroke="#34486A" StrokeThickness="9"/>
-                                    <Ellipse x:Name="HealthRing" Stroke="{StaticResource Accent}" StrokeThickness="9" StrokeDashArray="5.8 1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" RenderTransformOrigin="0.5,0.5"><Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform></Ellipse>
-                                    <Ellipse Width="64" Height="64" Fill="#0B1328"/>
+                    <Grid Grid.Row="1" Margin="0,0,0,13">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="1.72*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource Card}" Background="#101B29" BorderBrush="#2B435B" Padding="22,18" Effect="{StaticResource CardShadow}">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="118"/></Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center">
+                                    <Border Background="#132A40" BorderBrush="#315474" BorderThickness="1" CornerRadius="7" Padding="9,4" HorizontalAlignment="Left"><TextBlock x:Name="StateText" Text="READY TO SCAN" Foreground="{StaticResource Accent}" FontFamily="Bahnschrift SemiBold" FontSize="9"/></Border>
+                                    <TextBlock x:Name="HeadlineText" Text="准备进行一次安心检查" FontSize="27" FontWeight="Light" Margin="0,10,0,0"/>
+                                    <TextBlock x:Name="SummaryText" Text="结果会区分软件残留、待确认项目与真实威胁。" Foreground="#9AABBC" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                    <Button x:Name="ScanButton" Style="{StaticResource PrimaryButton}" Content="开始安全检测  →" Width="172" HorizontalAlignment="Left" Margin="0,13,0,0" Click="Scan_Click"/>
+                                </StackPanel>
+                                <Grid Grid.Column="1" Width="106" Height="106" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <Ellipse Stroke="#22374A" StrokeThickness="8"/>
+                                    <Ellipse x:Name="HealthRing" Stroke="{StaticResource Accent}" StrokeThickness="8" StrokeDashArray="5.5 1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" RenderTransformOrigin="0.5,0.5"><Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform></Ellipse>
+                                    <Ellipse Width="72" Height="72" Fill="#09131F" Stroke="#1F3448" StrokeThickness="1"/>
                                     <TextBlock x:Name="HealthGlyph" Text="✓" Foreground="{StaticResource Accent}" FontFamily="Bahnschrift" FontSize="34" FontWeight="Light" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Grid>
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <Border Background="#1B2A52" CornerRadius="8" Padding="9,4" HorizontalAlignment="Left" Margin="0,0,0,11"><TextBlock x:Name="StateText" Text="READY TO SCAN" Foreground="{StaticResource Accent}" FontFamily="Bahnschrift SemiBold" FontSize="9"/></Border>
-                                    <TextBlock x:Name="HeadlineText" Text="准备进行一次安心检查" FontSize="25" FontWeight="Light"/>
-                                    <TextBlock x:Name="SummaryText" Text="结果会区分软件残留、待确认项目与真实威胁。" Foreground="#9AA7C3" FontSize="11" Margin="0,7,0,0"/>
-                                </StackPanel>
                             </Grid>
                         </Border>
 
-                        <Grid Grid.Column="1" Margin="14,0,0,0">
+                        <Grid Grid.Column="1" Margin="12,0,0,0">
                             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="15"><StackPanel><TextBlock Text="已发现" Foreground="{StaticResource Muted}" FontSize="10"/><TextBlock x:Name="FindingCountText" Text="—" FontFamily="Bahnschrift Light" FontSize="30" Foreground="{StaticResource Accent}" Margin="0,10,0,3"/><TextBlock Text="项目" Foreground="#6E7B9C" FontSize="9"/></StackPanel></Border>
-                            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="15" Margin="10,0"><StackPanel><TextBlock Text="DEFENDER" Foreground="{StaticResource Muted}" FontSize="10"/><TextBlock x:Name="DefenderText" Text="检查中" FontSize="17" Foreground="{StaticResource Mint}" Margin="0,13,0,4"/><TextBlock x:Name="DefenderHint" Text="Windows 内置防护" Foreground="#6E7B9C" FontSize="9" TextWrapping="Wrap"/></StackPanel></Border>
-                            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="15"><StackPanel><TextBlock Text="活动威胁" Foreground="{StaticResource Muted}" FontSize="10"/><TextBlock x:Name="ThreatCountText" Text="—" FontFamily="Bahnschrift Light" FontSize="30" Foreground="{StaticResource Mint}" Margin="0,10,0,3"/><TextBlock x:Name="ProtectionText" Text="待检查" Foreground="#6E7B9C" FontSize="9"/></StackPanel></Border>
+                            <Border Grid.Column="0" Style="{StaticResource Card}" Padding="14"><StackPanel><TextBlock Text="已发现" Foreground="{StaticResource Muted}" FontSize="9"/><TextBlock x:Name="FindingCountText" Text="—" FontFamily="Bahnschrift Light" FontSize="28" Foreground="{StaticResource Accent}" Margin="0,10,0,2"/><TextBlock Text="确认目标" Foreground="#65788B" FontSize="9"/></StackPanel></Border>
+                            <Border Grid.Column="1" Style="{StaticResource Card}" Padding="14" Margin="8,0"><StackPanel><TextBlock Text="DEFENDER" Foreground="{StaticResource Muted}" FontSize="9"/><TextBlock x:Name="DefenderText" Text="检查中" FontSize="15" Foreground="{StaticResource Mint}" Margin="0,12,0,4"/><TextBlock x:Name="DefenderHint" Text="内置防护" Foreground="#65788B" FontSize="9" TextWrapping="Wrap"/></StackPanel></Border>
+                            <Border Grid.Column="2" Style="{StaticResource Card}" Padding="14"><StackPanel><TextBlock Text="活动威胁" Foreground="{StaticResource Muted}" FontSize="9"/><TextBlock x:Name="ThreatCountText" Text="—" FontFamily="Bahnschrift Light" FontSize="28" Foreground="{StaticResource Mint}" Margin="0,10,0,2"/><TextBlock x:Name="ProtectionText" Text="待检查" Foreground="#65788B" FontSize="9"/></StackPanel></Border>
                         </Grid>
                     </Grid>
 
                     <Grid Grid.Row="2">
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="308"/></Grid.ColumnDefinitions>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="326"/></Grid.ColumnDefinitions>
                         <Border Style="{StaticResource Card}" ClipToBounds="True">
-                            <Grid><Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition/></Grid.RowDefinitions>
-                                <Grid Margin="18,0"><StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="检测清单" FontSize="16" FontWeight="SemiBold"/><Border Background="#18294D" CornerRadius="8" Padding="8,3" Margin="10,0,0,0"><TextBlock Text="只读" Foreground="{StaticResource Mint}" FontSize="9" FontWeight="Bold"/></Border></StackPanel><TextBlock x:Name="ResultHint" Text="等待开始检测" Foreground="{StaticResource Muted}" FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
-                                <DataGrid x:Name="FindingsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" Background="#0B1022" BorderThickness="0" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#202D4E" SelectionMode="Single" SelectionChanged="FindingsGrid_SelectionChanged">
+                            <Grid><Grid.RowDefinitions><RowDefinition Height="54"/><RowDefinition/></Grid.RowDefinitions>
+                                <Grid Margin="17,0"><StackPanel Orientation="Horizontal" VerticalAlignment="Center"><TextBlock Text="检测结果" FontSize="15" FontWeight="SemiBold"/><Border Background="#102B35" BorderBrush="#27505D" BorderThickness="1" CornerRadius="7" Padding="8,3" Margin="10,0,0,0"><TextBlock Text="只读扫描" Foreground="{StaticResource Mint}" FontSize="9" FontWeight="Bold"/></Border></StackPanel><TextBlock x:Name="ResultHint" Text="等待开始检测" Foreground="{StaticResource Muted}" FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+                                <DataGrid x:Name="FindingsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" Background="#09121D" BorderThickness="0" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#1C2B3D" SelectionMode="Single" SelectionChanged="FindingsGrid_SelectionChanged">
                                     <DataGrid.Columns>
-                                        <DataGridTextColumn Header="类型" Binding="{Binding Type}" Width="100"/>
-                                        <DataGridTextColumn Header="分类" Binding="{Binding Category}" Width="125"/>
-                                        <DataGridTextColumn Header="对象" Binding="{Binding Name}" Width="170"/>
+                                        <DataGridTextColumn Header="类型" Binding="{Binding Type}" Width="82"/>
+                                        <DataGridTextColumn Header="分类" Binding="{Binding Category}" Width="118"/>
+                                        <DataGridTextColumn Header="对象" Binding="{Binding Name}" Width="175"/>
                                         <DataGridTextColumn Header="位置 / 状态" Binding="{Binding Detail}" Width="*"/>
                                     </DataGrid.Columns>
                                 </DataGrid>
                             </Grid>
                         </Border>
 
-                        <Border Grid.Column="1" Style="{StaticResource Card}" Margin="14,0,0,0" Padding="18">
-                            <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                <StackPanel><TextBlock Text="下一步" FontSize="18" FontWeight="SemiBold"/><TextBlock Text="扫描免费且只读，处理时才请求权限" Foreground="{StaticResource Muted}" FontSize="10" Margin="0,4,0,15"/></StackPanel>
-                                <Button x:Name="ScanButton" Grid.Row="1" Style="{StaticResource PrimaryButton}" Content="开始安全检测  →" Click="Scan_Click"/>
-                                <Grid Grid.Row="2" Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><Button x:Name="CleanButton" IsEnabled="False" Content="清理目标" Margin="0,0,5,0" Click="Clean_Click"/><Button x:Name="ProtectButton" Grid.Column="1" Content="启用防护" Margin="5,0,0,0" Click="Protect_Click"/></Grid>
-                                <Border Grid.Row="3" Background="#0A1023" BorderBrush="#243252" BorderThickness="1" CornerRadius="12" Margin="0,13,0,0" Padding="13"><ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="ExplainText" Text="选择一条检测结果，这里会用普通话解释它是什么、是否需要处理。" Foreground="#B8C1D8" FontSize="11" TextWrapping="Wrap" LineHeight="19"/></ScrollViewer></Border>
-                                <TextBox x:Name="AiQuestionBox" Grid.Row="4" Text="我应该先处理哪一项？" Margin="0,11,0,0" FontSize="10" ToolTip="输入关于本次检测结果或电脑安全的问题"/>
-                                <Grid Grid.Row="5" Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><Button x:Name="DefenderScanButton" Content="Defender 扫描" FontSize="10" Margin="0,0,5,0" Click="DefenderScan_Click"/><Button x:Name="AiAskButton" Grid.Column="1" Content="随时问 AI" FontSize="10" Margin="5,0,0,0" Click="OpenAiChat_Click"/></Grid>
+                        <Border Grid.Column="1" Style="{StaticResource Card}" Margin="12,0,0,0" Padding="17">
+                            <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <StackPanel><TextBlock Text="CONTEXT / GUIDE" Style="{StaticResource Kicker}"/><TextBlock Text="通俗说明" FontSize="18" FontWeight="SemiBold" Margin="0,4,0,0"/><TextBlock Text="选择结果后，这里解释它是什么和是否需要处理。" Foreground="{StaticResource Muted}" FontSize="9" TextWrapping="Wrap" Margin="0,4,0,11"/></StackPanel>
+                                <Border Grid.Row="1" Background="#09131F" BorderBrush="#22374A" BorderThickness="1" CornerRadius="10" Padding="13"><ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="ExplainText" Text="先点击“开始安全检测”。检测本身只读，不会删除任何内容。" Foreground="#C4D0DC" FontSize="10" TextWrapping="Wrap" LineHeight="18"/></ScrollViewer></Border>
+                                <Grid Grid.Row="2" Margin="0,10,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><Button x:Name="CleanButton" IsEnabled="False" Content="清理已确认项" Margin="0,0,4,0" Click="Clean_Click"/><Button x:Name="ProtectButton" Grid.Column="1" Content="启用防护" Margin="4,0,0,0" Click="Protect_Click"/></Grid>
+                                <TextBox x:Name="AiQuestionBox" Grid.Row="3" Text="我应该先处理哪一项？" Margin="0,9,0,0" FontSize="10" ToolTip="输入关于本次检测结果或电脑安全的问题"/>
+                                <Grid Grid.Row="4" Margin="0,9,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><Button x:Name="DefenderScanButton" Content="Defender 扫描" FontSize="10" Margin="0,0,4,0" Click="DefenderScan_Click"/><Button x:Name="AiAskButton" Grid.Column="1" Content="打开 AI 助手" FontSize="10" Margin="4,0,0,0" Click="OpenAiChat_Click"/></Grid>
                             </Grid>
                         </Border>
                     </Grid>
 
-                    <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,14,0,0" Padding="16,10">
-                        <Grid><Grid.RowDefinitions><RowDefinition Height="25"/><RowDefinition/></Grid.RowDefinitions><StackPanel Orientation="Horizontal"><Ellipse Width="6" Height="6" Fill="{StaticResource Mint}" Margin="0,0,8,0"/><TextBlock Text="活动日志" FontSize="11" FontWeight="SemiBold"/></StackPanel><TextBox x:Name="LogBox" Grid.Row="1" IsReadOnly="True" BorderThickness="0" Background="#080D1B" Foreground="#8F9BBC" FontFamily="Cascadia Mono, Consolas" FontSize="10" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="8,5"/></Grid>
+                    <Border Grid.Row="3" Style="{StaticResource Card}" Margin="0,12,0,0" Padding="15,8">
+                        <Grid><Grid.RowDefinitions><RowDefinition Height="40"/><RowDefinition/></Grid.RowDefinitions>
+                            <Grid><StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Ellipse Width="6" Height="6" Fill="{StaticResource Mint}" Margin="0,0,8,0"/><TextBlock Text="活动日志" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="  ·  所有记录仅保存在当前电脑" Foreground="{StaticResource Muted}" FontSize="9" VerticalAlignment="Center"/></StackPanel><Button x:Name="ToggleLogButton" Content="展开 ⌄" Width="72" Height="30" Padding="0" HorizontalAlignment="Right" Click="ToggleLog_Click"/></Grid>
+                            <TextBox x:Name="LogBox" Grid.Row="1" Visibility="Collapsed" IsReadOnly="True" BorderThickness="0" Background="#07101A" Foreground="#8799AC" FontFamily="Cascadia Mono, Consolas" FontSize="9" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="8,5"/>
+                        </Grid>
                     </Border>
                 </Grid>
             </Grid>
 
-            <Grid x:Name="ModalOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#EA050713">
-                <Border Width="650" MaxHeight="760" Background="#111A31" BorderBrush="#3C4E7C" BorderThickness="1" CornerRadius="22" Padding="30" HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource CardShadow}">
+            <Grid x:Name="ModalOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#EE03070D">
+                <Border Width="650" MaxHeight="650" Background="#0D1723" BorderBrush="#304961" BorderThickness="1" CornerRadius="18" Padding="30" HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource CardShadow}">
                     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                         <Grid><StackPanel><TextBlock Text="CLEANPILOT / ADMIN" FontFamily="Bahnschrift" Foreground="{StaticResource Accent}" FontSize="9"/><TextBlock x:Name="ModalTitle" Text="AI 管理员" FontSize="24" FontWeight="SemiBold" Margin="0,5,0,0"/></StackPanel><Button Content="×" Width="38" Height="38" HorizontalAlignment="Right" VerticalAlignment="Top" Click="CloseModal_Click"/></Grid>
                         <ScrollViewer Grid.Row="1" Margin="0,24,0,20" VerticalScrollBarVisibility="Auto"><StackPanel Margin="0,0,10,0">
                             <StackPanel x:Name="LoginPanel">
                                 <TextBlock x:Name="LoginIntro" Text="登录后才能查看或修改 AI 接口。电脑检测和清理不受影响。" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,18"/>
-                                <Border Background="#151F3B" BorderBrush="#2C3B63" BorderThickness="1" CornerRadius="12" Padding="13" Margin="0,0,0,16"><TextBlock Text="AI 是完全可选的增强功能。不接入 AI，也能正常使用检测、清理、防护和 Defender 扫描。" Foreground="#AAB6D2" FontSize="10" TextWrapping="Wrap" LineHeight="17"/></Border>
+                                <Border Background="#111E2D" BorderBrush="#2A4057" BorderThickness="1" CornerRadius="10" Padding="13" Margin="0,0,0,16"><TextBlock Text="AI 是完全可选的增强功能。不接入 AI，也能正常使用检测、清理、防护和 Defender 扫描。" Foreground="#AAB8C8" FontSize="10" TextWrapping="Wrap" LineHeight="17"/></Border>
                                 <TextBlock Text="管理员用户名" FontSize="11"/><TextBox x:Name="UsernameBox" Margin="0,7,0,13"/>
                                 <TextBlock Text="管理员密码" FontSize="11"/>
                                 <Grid Margin="0,7,0,0">
@@ -304,7 +321,7 @@
                                 <Grid Margin="0,16,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><Button Content="返回登录" Margin="0,0,6,0" Click="CancelReset_Click"/><Button Grid.Column="1" Content="确认安全重置" Background="#3B253F" BorderBrush="#755078" Foreground="#F4DDE7" Margin="6,0,0,0" Click="ConfirmReset_Click"/></Grid>
                             </StackPanel>
                             <StackPanel x:Name="AdminPanel" Visibility="Collapsed">
-                                <Border Background="#151F3B" BorderBrush="#2C3B63" BorderThickness="1" CornerRadius="14" Padding="15" Margin="0,0,0,16"><StackPanel><TextBlock Text="AI 能做什么" Foreground="{StaticResource Accent}" FontSize="13" FontWeight="SemiBold"/><TextBlock Text="• 无需扫描，直接询问陌生程序、进程、文件、弹窗或错误代码&#x0a;• 把扫描结果翻译成小白能懂的说明，并支持连续追问&#x0a;• 区分普通残留、待确认项和已确认威胁，给出安全处理顺序" Foreground="#B3BED8" FontSize="10" TextWrapping="Wrap" LineHeight="18" Margin="0,8,0,0"/><TextBlock Text="不接入 AI 不会影响任何核心清理功能。" Foreground="#D7DDF0" FontSize="10" FontWeight="SemiBold" Margin="0,9,0,0"/></StackPanel></Border>
+                                <Border Background="#111E2D" BorderBrush="#2A4057" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,16"><StackPanel><TextBlock Text="AI 能做什么" Foreground="{StaticResource Accent}" FontSize="13" FontWeight="SemiBold"/><TextBlock Text="• 无需扫描，直接询问陌生程序、进程、文件、弹窗或错误代码&#x0a;• 把扫描结果翻译成小白能懂的说明，并支持连续追问&#x0a;• 区分普通残留、待确认项和已确认威胁，给出安全处理顺序" Foreground="#B5C2D0" FontSize="10" TextWrapping="Wrap" LineHeight="18" Margin="0,8,0,0"/><TextBlock Text="不接入 AI 不会影响任何核心清理功能。" Foreground="#DCE5EE" FontSize="10" FontWeight="SemiBold" Margin="0,9,0,0"/></StackPanel></Border>
                                 <TextBlock Text="接口预设  ·  官方资料核对于 2026-08-02" FontSize="11"/>
                                 <WrapPanel Margin="0,7,0,12">
                                     <Button Content="通用兼容  ·  默认" Width="142" Height="36" Margin="0,0,8,8" Tag="custom" Background="#263B65" BorderBrush="#5572A8" Click="AiProviderPreset_Click"/>
@@ -315,19 +332,19 @@
                                     <Button Content="Gemini" Width="88" Height="36" Margin="0,0,8,8" Tag="gemini" Click="AiProviderPreset_Click"/>
                                     <Button Content="Claude" Width="88" Height="36" Margin="0,0,8,8" Tag="claude" Click="AiProviderPreset_Click"/>
                                 </WrapPanel>
-                                <Border Background="#101A33" BorderBrush="#2A3A62" BorderThickness="1" CornerRadius="10" Padding="11" Margin="0,0,0,13"><TextBlock x:Name="AiConfigStateText" Text="点击供应商会自动填写官方兼容地址、建议模型和鉴权；模型更新后仍可手动修改。" Foreground="#AAB6D2" FontSize="10" TextWrapping="Wrap"/></Border>
+                                <Border Background="#0C1825" BorderBrush="#294158" BorderThickness="1" CornerRadius="9" Padding="11" Margin="0,0,0,13"><TextBlock x:Name="AiConfigStateText" Text="点击供应商会自动填写官方兼容地址、建议模型和鉴权；模型更新后仍可手动修改。" Foreground="#AAB8C8" FontSize="10" TextWrapping="Wrap"/></Border>
                                 <TextBlock Text="通用 API 地址" FontSize="11"/><TextBox x:Name="EndpointBox" Margin="0,7,0,5" Text="https://api.openai.com/v1"/>
                                 <TextBlock Text="可填写基础地址，程序自动补全 /chat/completions；也支持完整的 /chat/completions、/responses 及带 api-version 的完整地址。" Foreground="{StaticResource Muted}" FontSize="9" TextWrapping="Wrap" Margin="0,0,0,12"/>
                                 <TextBlock Text="模型 ID（完全按你的接口供应商填写）" FontSize="11"/><TextBox x:Name="ModelBox" Margin="0,7,0,13"/>
                                 <TextBlock Text="鉴权方式" FontSize="11"/>
                                 <Grid Margin="0,7,0,12"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><RadioButton x:Name="BearerAuthBox" Content="Bearer Token（常用）" GroupName="AiAuth" IsChecked="True"/><RadioButton x:Name="ApiKeyAuthBox" Grid.Column="1" Content="api-key" GroupName="AiAuth"/><RadioButton x:Name="XApiKeyAuthBox" Grid.Column="2" Content="x-api-key" GroupName="AiAuth"/></Grid>
                                 <TextBlock Text="API Key" FontSize="11"/><PasswordBox x:Name="ApiKeyBox" Margin="0,7,0,5"/>
-                                <Border Background="#0D152B" BorderBrush="#263658" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,5,0,10"><TextBlock Text="Key 由当前 Windows 用户的 DPAPI 加密，不回显、不写日志。Key 会绑定到保存时的接口域名；更换域名必须重新输入，且任何跳转请求都会被阻止。扫描路径和注册表路径不会发送给 AI。" Foreground="#9EABC8" FontSize="10" TextWrapping="Wrap" LineHeight="17"/></Border>
+                                <Border Background="#09131F" BorderBrush="#2A4057" BorderThickness="1" CornerRadius="9" Padding="12" Margin="0,5,0,10"><TextBlock Text="Key 由当前 Windows 用户的 DPAPI 加密，不回显、不写日志。Key 会绑定到保存时的接口域名；更换域名必须重新输入，且任何跳转请求都会被阻止。扫描路径和注册表路径不会发送给 AI。" Foreground="#9EADBD" FontSize="10" TextWrapping="Wrap" LineHeight="17"/></Border>
                                 <CheckBox x:Name="AiEnabledBox" Content="启用 AI 问答与通俗解释"/><CheckBox x:Name="AutoReviewBox" Content="检测后自动生成通俗说明"/>
                                 <Grid Margin="0,8,0,0"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><Button x:Name="TestAiButton" Content="测试、保存并启用 AI" Height="42" Background="#263B65" BorderBrush="#5572A8" Margin="0,0,6,0" Click="TestAi_Click"/><Button Grid.Column="1" Content="移除已保存的 Key" Height="42" Margin="6,0,0,0" Click="RemoveApiKey_Click"/></Grid>
                                 <TextBlock x:Name="AiConnectionStatusText" Foreground="{StaticResource Mint}" TextWrapping="Wrap" Margin="0,8,0,0"/>
                                 <TextBlock x:Name="AdminError" Foreground="#ECA0AD" TextWrapping="Wrap" Margin="0,8,0,0"/>
-                                <Border Background="#12182D" BorderBrush="#293451" BorderThickness="1" CornerRadius="12" Padding="13" Margin="0,14,0,0"><StackPanel><TextBlock Text="AI 使用说明与免责声明" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="AI 回复由你选择的第三方服务生成，可能存在遗漏或错误，仅用于辅助理解，不等于杀毒软件判定或人工安全审计。CleanPilot 不会让 AI 自动执行删除。启用后，你的问题、最近几轮对话及你选择附带的裁剪摘要会发送给所选接口；常见密钥会先遮盖，但仍请勿粘贴密码或完整 Key。费用、数据保存与隐私规则以接口供应商条款为准。你可以随时关闭 AI 或移除 Key。" Foreground="#929DB9" FontSize="9" TextWrapping="Wrap" LineHeight="16" Margin="0,7,0,0"/></StackPanel></Border>
+                                <Border Background="#0C1622" BorderBrush="#26384D" BorderThickness="1" CornerRadius="10" Padding="13" Margin="0,14,0,0"><StackPanel><TextBlock Text="AI 使用说明与免责声明" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="AI 回复由你选择的第三方服务生成，可能存在遗漏或错误，仅用于辅助理解，不等于杀毒软件判定或人工安全审计。CleanPilot 不会让 AI 自动执行删除。启用后，你的问题、最近几轮对话及你选择附带的裁剪摘要会发送给所选接口；常见密钥会先遮盖，但仍请勿粘贴密码或完整 Key。费用、数据保存与隐私规则以接口供应商条款为准。你可以随时关闭 AI 或移除 Key。" Foreground="#929FAE" FontSize="9" TextWrapping="Wrap" LineHeight="16" Margin="0,7,0,0"/></StackPanel></Border>
                             </StackPanel>
                         </StackPanel></ScrollViewer>
                         <Button x:Name="ModalActionButton" Grid.Row="2" Content="登录" Style="{StaticResource PrimaryButton}" Click="ModalAction_Click"/>
@@ -335,8 +352,8 @@
                 </Border>
             </Grid>
 
-            <Grid x:Name="RulesOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#F0050713">
-                <Border Width="1050" Height="690" Background="#0E172C" BorderBrush="#3C4F7E" BorderThickness="1" CornerRadius="22" Padding="26" HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource CardShadow}">
+            <Grid x:Name="RulesOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#F003070D">
+                <Border Width="1000" Height="660" Background="#0D1723" BorderBrush="#304961" BorderThickness="1" CornerRadius="18" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource CardShadow}">
                     <Grid>
                         <Grid.RowDefinitions><RowDefinition Height="58"/><RowDefinition/><RowDefinition Height="54"/></Grid.RowDefinitions>
                         <Grid>
@@ -348,7 +365,7 @@
                             <Border Style="{StaticResource Card}" ClipToBounds="True">
                                 <Grid><Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition/></Grid.RowDefinitions>
                                     <Grid Margin="15,0"><TextBlock Text="当前规则" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/><TextBlock x:Name="RuleCountText" Text="0 条" Foreground="{StaticResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
-                                    <DataGrid x:Name="RulesGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" Background="#0A1024" BorderThickness="0" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#202D4E" SelectionMode="Single" SelectionChanged="RulesGrid_SelectionChanged">
+                                    <DataGrid x:Name="RulesGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" Background="#09121D" BorderThickness="0" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#1C2B3D" SelectionMode="Single" SelectionChanged="RulesGrid_SelectionChanged">
                                         <DataGrid.Columns>
                                             <DataGridCheckBoxColumn Header="启用" Binding="{Binding Enabled}" Width="55"/>
                                             <DataGridTextColumn Header="名称" Binding="{Binding Name}" Width="155"/>
@@ -383,8 +400,8 @@
                 </Border>
             </Grid>
 
-            <Grid x:Name="AiChatOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#F0050713">
-                <Border Width="860" Height="710" Background="#0E172C" BorderBrush="#435889" BorderThickness="1" CornerRadius="24" Padding="30" HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource CardShadow}">
+            <Grid x:Name="AiChatOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#F003070D">
+                <Border Width="860" Height="650" Background="#0D1723" BorderBrush="#304961" BorderThickness="1" CornerRadius="18" Padding="28" HorizontalAlignment="Center" VerticalAlignment="Center" Effect="{StaticResource CardShadow}">
                     <Grid>
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                         <Grid>
@@ -396,11 +413,11 @@
                             <Button Content="×" Width="38" Height="38" HorizontalAlignment="Right" VerticalAlignment="Top" Click="CloseAiChat_Click"/>
                         </Grid>
 
-                        <Border Grid.Row="1" Background="#151F3B" BorderBrush="#2F416D" BorderThickness="1" CornerRadius="11" Padding="12,9" Margin="0,18,0,12">
+                        <Border Grid.Row="1" Background="#111E2D" BorderBrush="#2A4057" BorderThickness="1" CornerRadius="9" Padding="12,9" Margin="0,18,0,12">
                             <Grid><TextBlock x:Name="AiContextText" Text="当前上下文：未选择检测项" Foreground="#AFC0E5" FontSize="10"/><TextBlock Text="对话不会写入本地记录" Foreground="{StaticResource Muted}" FontSize="9" HorizontalAlignment="Right"/></Grid>
                         </Border>
 
-                        <Border Grid.Row="2" Background="#080E20" BorderBrush="#27375F" BorderThickness="1" CornerRadius="15" Padding="18">
+                        <Border Grid.Row="2" Background="#07111B" BorderBrush="#263B50" BorderThickness="1" CornerRadius="12" Padding="18">
                             <ScrollViewer x:Name="AiChatTranscriptScroll" VerticalScrollBarVisibility="Auto">
                                 <TextBlock x:Name="AiChatTranscriptBox" Foreground="#D8E0F3" FontSize="11" TextWrapping="Wrap" LineHeight="20" Text="CleanPilot AI&#x0a;你好。你可以直接告诉我看到了什么，我会先说结论，再用小白能懂的方式解释风险和下一步。"/>
                             </ScrollViewer>

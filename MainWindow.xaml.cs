@@ -38,6 +38,24 @@ public partial class MainWindow : Window
 
     private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
+    private void ActivityLog_Click(object sender, RoutedEventArgs e)
+    {
+        if (LogBox.Visibility != Visibility.Visible) ToggleLog();
+        LogBox.Focus();
+        LogBox.ScrollToEnd();
+    }
+
+    private void ToggleLog_Click(object sender, RoutedEventArgs e) => ToggleLog();
+
+    private void ToggleLog()
+    {
+        var expand = LogBox.Visibility != Visibility.Visible;
+        LogBox.Visibility = expand ? Visibility.Visible : Visibility.Collapsed;
+        LogRow.Height = new GridLength(expand ? 142 : 58);
+        ToggleLogButton.Content = expand ? "收起 ⌃" : "展开 ⌄";
+        if (expand) LogBox.ScrollToEnd();
+    }
+
     private async Task ScanAsync()
     {
         SetBusy(true, "正在检查…");
