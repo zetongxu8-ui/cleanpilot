@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:views="clr-namespace:GuardianCleaner.Windows.Views"
         Title="CleanPilot" Width="1280" Height="820" MinWidth="1080" MinHeight="700"
         WindowStartupLocation="CenterScreen" WindowStyle="None" Background="#060B12"
         Foreground="#EEF2FF" FontFamily="Microsoft YaHei UI" FontSize="13" Icon="{StaticResource AppIcon}"
@@ -211,7 +212,7 @@
                                 </StackPanel>
                             </Border>
                             <Button Content="AI 接入管理  →" Height="38" HorizontalContentAlignment="Left" Click="OpenAdmin_Click"/>
-                        <TextBlock Text="1.4  ·  FREE WINDOWS" FontFamily="Bahnschrift" FontSize="10" Foreground="#8293A5" Margin="3,12,0,0"/>
+                        <TextBlock Text="1.5  ·  FREE WINDOWS" FontFamily="Bahnschrift" FontSize="10" Foreground="#8293A5" Margin="3,12,0,0"/>
                         </StackPanel>
                     </Grid>
                 </Border>
@@ -448,6 +449,13 @@
                         </Grid>
                     </Grid>
                 </Border>
+            </Grid>
+
+            <Grid x:Name="SmartWizardOverlay" Grid.RowSpan="2" Visibility="Collapsed" Background="#F403070D">
+                <views:SmartRuleWizard x:Name="SmartWizardControl"
+                                       CloseRequested="SmartWizard_CloseRequested"
+                                       Completed="SmartWizard_Completed"
+                                       ManualRequested="SmartWizard_ManualRequested"/>
             </Grid>
         </Grid>
     </Border>

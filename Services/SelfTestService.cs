@@ -26,6 +26,107 @@ internal static class SelfTestService
             if (!saidunProbe.Directories.Any(x => x.EndsWith("AppSaidun", StringComparison.OrdinalIgnoreCase)) ||
                 !saidunProbe.Files.Any(x => x.EndsWith("赛盾 VPN.ico", StringComparison.OrdinalIgnoreCase))) return 34;
             if (!Path.IsPathFullyQualified(RuleSafety.ValidateFile(saidunProbe.Files.Single()))) return 35;
+            if (SmartRuleDiscoveryService.NormalizeIdentity("7-Zip 26.00 (x64)") != "7zip2600x64") return 37;
+            var versionedAliases = SmartRuleDiscoveryService.GetIdentityAliases("7-Zip 26.00 (x64)");
+            if (!versionedAliases.Contains("7zip", StringComparer.OrdinalIgnoreCase)) return 44;
+            var chineseVersionAliases = SmartRuleDiscoveryService.GetIdentityAliases("抖音安全组件 版本 5.3.3.41");
+            if (!chineseVersionAliases.Contains("抖音安全组件", StringComparer.OrdinalIgnoreCase)) return 45;
+            var rejectedEvidence = new GuardianCleaner.Windows.Models.SmartRuleEvidence
+            {
+                Kind = GuardianCleaner.Windows.Models.SmartEvidenceKind.Directory,
+                Confidence = GuardianCleaner.Windows.Models.SmartConfidence.Reference,
+                SafetyState = GuardianCleaner.Windows.Models.SmartSafetyState.Rejected,
+                Value = Environment.GetFolderPath(Environment.SpecialFolder.Windows),
+                DisplayValue = "系统目录",
+                Reason = "测试安全拦截",
+                CanSelect = false,
+                IsSelected = true
+            };
+            if (rejectedEvidence.IsSelected) return 38;
+            var smartProbeDirectory = Path.Combine(Path.GetTempPath(), "CleanPilotSmartProbe", "DemoApp");
+            var smartSource = new GuardianCleaner.Windows.Models.SmartSoftwareSource
+            {
+                Kind = GuardianCleaner.Windows.Models.SmartSoftwareSourceKind.Directory,
+                Name = "Demo App",
+                Publisher = "Demo Publisher",
+                InstallDirectory = smartProbeDirectory
+            };
+            if (!SmartRuleDraftBuilder.Is360Source(new GuardianCleaner.Windows.Models.SmartSoftwareSource
+                {
+                    Name = "360安全卫士",
+                    Publisher = "Beijing Qihoo Technology Co. Ltd."
+                })) return 46;
+            var smartAnalysis = new GuardianCleaner.Windows.Models.SmartRuleAnalysisResult
+            {
+                Source = smartSource,
+                SuggestedName = smartSource.Name,
+                Evidence =
+                [
+                    new GuardianCleaner.Windows.Models.SmartRuleEvidence
+                    {
+                        Kind = GuardianCleaner.Windows.Models.SmartEvidenceKind.Directory,
+                        Confidence = GuardianCleaner.Windows.Models.SmartConfidence.Confirmed,
+                        SafetyState = GuardianCleaner.Windows.Models.SmartSafetyState.Allowed,
+                        Value = smartProbeDirectory,
+                        DisplayValue = smartProbeDirectory,
+                        Reason = "用户明确选择",
+                        CanSelect = true,
+                        IsSelected = true
+                    },
+                    new GuardianCleaner.Windows.Models.SmartRuleEvidence
+                    {
+                        Kind = GuardianCleaner.Windows.Models.SmartEvidenceKind.Keyword,
+                        Confidence = GuardianCleaner.Windows.Models.SmartConfidence.Confirmed,
+                        SafetyState = GuardianCleaner.Windows.Models.SmartSafetyState.Allowed,
+                        Value = "demo-app-probe",
+                        DisplayValue = "demo-app-probe",
+                        Reason = "程序身份",
+                        CanSelect = true,
+                        IsSelected = true
+                    },
+                    new GuardianCleaner.Windows.Models.SmartRuleEvidence
+                    {
+                        Kind = GuardianCleaner.Windows.Models.SmartEvidenceKind.Directory,
+                        Confidence = GuardianCleaner.Windows.Models.SmartConfidence.Reference,
+                        SafetyState = GuardianCleaner.Windows.Models.SmartSafetyState.Review,
+                        Value = Path.Combine(Path.GetTempPath(), "CleanPilotSmartProbe", "MaybeApp"),
+                        DisplayValue = "可能残留",
+                        Reason = "仅名称匹配",
+                        CanSelect = true,
+                        IsSelected = false
+                    }
+                ]
+            };
+            var smartDraft = SmartRuleDraftBuilder.Build(smartAnalysis, []);
+            if (smartDraft.Rule.Enabled || smartDraft.Rule.Directories.Count != 1 || smartDraft.Rule.MatchTerms.Single() != "demo-app-probe") return 39;
+            var existingSmartRule = smartDraft.Rule.Clone();
+            existingSmartRule.Id = "selftest.smart.existing";
+            var duplicateDraft = SmartRuleDraftBuilder.Build(smartAnalysis, [existingSmartRule]);
+            if (duplicateDraft.ExistingRule?.Id != existingSmartRule.Id) return 40;
+            var mergeProbe = SmartRuleDraftBuilder.Merge(existingSmartRule, smartDraft.Rule);
+            if (mergeProbe.Directories.Count != 1 || mergeProbe.MatchTerms.Count != 1) return 41;
+            try
+            {
+                _ = await SoftwareSourceResolver.ResolveExecutableAsync(Path.Combine(Path.GetTempPath(), "not-an-executable.txt"));
+                return 42;
+            }
+            catch (ArgumentException) { }
+            try
+            {
+                _ = await SoftwareSourceResolver.ResolveShortcutAsync(Path.Combine(Path.GetTempPath(), "missing-shortcut.lnk"));
+                return 47;
+            }
+            catch (ArgumentException) { }
+            using (var canceled = new CancellationTokenSource())
+            {
+                canceled.Cancel();
+                try
+                {
+                    _ = await SmartRuleDiscoveryService.AnalyzeAsync(smartSource, cancellationToken: canceled.Token);
+                    return 43;
+                }
+                catch (OperationCanceledException) { }
+            }
             var fileProbeDirectory = Path.Combine(Path.GetTempPath(), "CleanPilotFileProbe-" + Guid.NewGuid().ToString("N"));
             try
             {

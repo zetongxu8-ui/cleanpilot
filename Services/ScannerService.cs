@@ -250,7 +250,7 @@ internal static class ScannerService
         return roots.Any(root => !string.IsNullOrWhiteSpace(root) && IsInside(path, root));
     }
 
-    private static bool HasEmbeddedSignature(string path)
+    internal static bool HasEmbeddedSignature(string path)
     {
         var fileInfo = new WinTrustFileInfo(path);
         var filePointer = Marshal.AllocHGlobal(Marshal.SizeOf<WinTrustFileInfo>());

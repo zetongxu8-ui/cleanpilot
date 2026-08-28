@@ -426,19 +426,82 @@ public partial class MainWindow : Window
         catch (Exception ex) { RuleErrorText.Text = ex.Message; }
     }
 
-    private void NewRule_Click(object sender, RoutedEventArgs e)
+    private async void NewRule_Click(object sender, RoutedEventArgs e)
+    {
+        RuleErrorText.Text = string.Empty;
+        SmartWizardOverlay.Visibility = Visibility.Visible;
+        try { await SmartWizardControl.InitializeAsync(_rules); }
+        catch (Exception ex)
+        {
+            SmartWizardOverlay.Visibility = Visibility.Collapsed;
+            RuleErrorText.Text = "智能向导启动失败：" + ex.Message;
+        }
+    }
+
+    private void BeginManualRule(CleanupRule draft)
     {
         _isNewRuleDraft = true;
-        _editingRule = new CleanupRule { Name = "新软件", Source = "用户添加", Enabled = true };
+        _editingRule = draft;
         RulesGrid.SelectedItem = null;
         ShowRuleInEditor(_editingRule);
         ApplyRuleButton.Content = "添加并立即保存";
         RuleEditorTitle.Text = "添加一个软件";
-        RuleEditorHint.Text = "填写软件名称，并至少提供识别关键词、目录、精确文件或注册表中的一种。点击下方按钮后会立即写入名单。";
+        RuleEditorHint.Text = "智能向导已预填可验证信息。请检查并补充；保存后仍默认待确认，不会立即清理。";
         RuleSaveStateText.Text = "正在创建新规则，尚未保存";
         RuleSaveStateText.Foreground = (System.Windows.Media.Brush)FindResource("Amber");
         RuleNameBox.SelectAll();
         RuleNameBox.Focus();
+    }
+
+    private void SmartWizard_CloseRequested(object? sender, EventArgs e) =>
+        SmartWizardOverlay.Visibility = Visibility.Collapsed;
+
+    private void SmartWizard_ManualRequested(object? sender, GuardianCleaner.Windows.Views.SmartRuleWizardManualEventArgs e)
+    {
+        SmartWizardOverlay.Visibility = Visibility.Collapsed;
+        BeginManualRule(e.Draft);
+    }
+
+    private async void SmartWizard_Completed(object? sender, GuardianCleaner.Windows.Views.SmartRuleWizardCompletedEventArgs e)
+    {
+        try
+        {
+            var proposedRules = _rules.Select(x => x.Clone()).ToList();
+            CleanupRule saved;
+            if (!string.IsNullOrWhiteSpace(e.ExistingRuleId))
+            {
+                var existing = proposedRules.FirstOrDefault(x => x.Id.Equals(e.ExistingRuleId, StringComparison.OrdinalIgnoreCase));
+                if (existing is null) throw new InvalidOperationException("准备合并的原规则已经不存在，请重新分析。");
+                var index = proposedRules.IndexOf(existing);
+                proposedRules[index] = e.Rule;
+                saved = proposedRules[index];
+            }
+            else
+            {
+                proposedRules.Add(e.Rule);
+                saved = e.Rule;
+            }
+
+            await RuleStore.SaveAsync(proposedRules);
+            _rules.Clear();
+            foreach (var rule in proposedRules) _rules.Add(rule);
+            SmartWizardOverlay.Visibility = Visibility.Collapsed;
+            RulesGrid.SelectedItem = saved;
+            RulesGrid.ScrollIntoView(saved);
+            RuleCountText.Text = $"{_rules.Count} 条";
+            RuleSaveStateText.Text = e.Mandatory360
+                ? "已安全合并进 360 锁定规则"
+                : string.IsNullOrWhiteSpace(e.ExistingRuleId) ? "已生成并保存待确认规则" : "已预览确认并合并规则";
+            RuleSaveStateText.Foreground = (System.Windows.Media.Brush)FindResource("Mint");
+            Log(e.Mandatory360
+                ? "智能新增：证据已合并进 360 锁定规则。"
+                : $"智能新增：已保存待确认规则“{saved.Name}”。");
+        }
+        catch (Exception ex)
+        {
+            RuleErrorText.Text = "智能规则保存失败：" + ex.Message;
+            MessageBox.Show(RuleErrorText.Text, "CleanPilot", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     private async void ApplyRule_Click(object sender, RoutedEventArgs e)
